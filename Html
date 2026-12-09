@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Made For Bounce | Août 2027, Cotonou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#243EEB; --ivory:#F3EBDD; --night:#111522; --orange:#FF5B24;
+  --font:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;min-height:100%;background:var(--blue);color:var(--ivory);
+  font-family:var(--font);font-stretch:100%;
+  display:flex;flex-direction:column;
+}
+main{
+  flex:1;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(20px,4vw,48px);gap:clamp(24px,5vh,56px);
+  max-width:1280px;width:100%;margin:0 auto;
+}
+.top{display:flex;justify-content:space-between;gap:16px;font-size:clamp(14px,1.6vw,18px);font-weight:600}
+.top span:last-child{text-align:right}
+
+h1{margin:0;line-height:.82;font-weight:900;font-stretch:112%;letter-spacing:-.03em;text-transform:uppercase}
+.made{display:block;font-size:clamp(22px,5vw,56px);font-stretch:100%;letter-spacing:0;margin-bottom:.35em}
+.word{display:flex;align-items:flex-end;font-size:clamp(60px,19.5vw,250px)}
+.ball{
+  position:relative;display:inline-block;flex:none;
+  width:.72em;height:.72em;margin:0 .02em .04em;
+}
+.ball i{
+  position:absolute;inset:0;border-radius:50%;background:var(--orange);
+  transform-origin:50% 100%;animation:bounce 1.5s cubic-bezier(.3,.1,.5,1) infinite;
+}
+.ball::after{
+  content:"";position:absolute;left:10%;right:10%;bottom:-.06em;height:.07em;border-radius:50%;
+  background:var(--night);opacity:.35;animation:shadow 1.5s cubic-bezier(.3,.1,.5,1) infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0) scale(1.12,.88)}
+  12%{transform:translateY(-6%) scale(.96,1.05)}
+  50%{transform:translateY(-62%) scale(.94,1.06)}
+  88%{transform:translateY(-6%) scale(.98,1.02)}
+}
+@keyframes shadow{
+  0%,100%{transform:scaleX(1);opacity:.4}
+  50%{transform:scaleX(.55);opacity:.15}
+}
+
+.when{font-size:clamp(18px,3vw,34px);font-weight:700;margin:clamp(16px,3vh,32px) 0 0}
+
+.count{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,24px);
+  margin:0;padding:0;list-style:none;
+}
+.count li{border-top:3px solid var(--ivory);padding-top:12px}
+.num{
+  display:block;font-size:clamp(44px,10.5vw,150px);font-weight:900;font-stretch:100%;
+  line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+}
+.lbl{display:block;margin-top:8px;font-size:clamp(13px,1.5vw,18px);font-weight:600}
+.s .num{color:var(--orange)}
+
+.foot{font-size:clamp(16px,2.2vw,24px);font-weight:600;max-width:32ch}
+
+@media (max-width:560px){
+  .count{grid-template-columns:repeat(2,1fr);row-gap:20px}
+  .num{font-size:clamp(56px,19vw,96px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ball i,.ball::after{animation:none}
+}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <span>Première édition</span>
+    <span>Cotonou, Bénin</span>
+  </div>
+
+  <header>
+    <h1 aria-label="Made for Bounce">
+      <span class="made" aria-hidden="true">Made for</span>
+      <span class="word" aria-hidden="true"><span>B</span><span class="ball"><i></i></span><span>UNCE</span></span>
+    </h1>
+    <p class="when">Août 2027</p>
+  </header>
+
+  <ul class="count" role="timer" aria-label="Compte à rebours avant août 2027">
+    <li><span class="num" id="d">--</span><span class="lbl">jours</span></li>
+    <li><span class="num" id="h">--</span><span class="lbl">heures</span></li>
+    <li><span class="num" id="m">--</span><span class="lbl">minutes</span></li>
+    <li class="s"><span class="num" id="s">--</span><span class="lbl">secondes</span></li>
+  </ul>
+
+  <p class="foot">Don’t just spend your summer. Live it.</p>
+</main>
+
+<script>
+// 1er août 2027, 00h00 à Cotonou (UTC+1) = 31 juillet 2027, 23h00 UTC
+var TARGET = Date.UTC(2027, 6, 31, 23, 0, 0);
+var el = {d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+function pad(n){return n<10?'0'+n:''+n}
+function tick(){
+  var diff = TARGET - Date.now();
+  if(diff <= 0){
+    el.d.textContent = '00'; el.h.textContent = '00'; el.m.textContent = '00'; el.s.textContent = '00';
+    document.querySelector('.when').textContent = 'C’est le mois de Bounce.';
+    clearInterval(timer);
+    return;
+  }
+  var t = Math.floor(diff/1000);
+  el.d.textContent = Math.floor(t/86400);
+  el.h.textContent = pad(Math.floor(t%86400/3600));
+  el.m.textContent = pad(Math.floor(t%3600/60));
+  el.s.textContent = pad(t%60);
+}
+var timer = setInterval(tick, 1000);
+tick();
+</script>
+</body>
+</html>
